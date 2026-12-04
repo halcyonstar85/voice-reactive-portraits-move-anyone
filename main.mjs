@@ -8,14 +8,14 @@ function save(){return game.settings.set(ID,"layout",foundry.utils.deepClone(lay
 function clear(t){t.classList.remove("ivp-positioned");for(const k of ["--ivp-x","--ivp-y","--ivp-size"])t.style.removeProperty(k);t.querySelector(".ivp-resize")?.remove();}
 function place(t,p){const size=clamp(Number(p.size)||160,48,Math.min(700,innerWidth,innerHeight-28));const x=clamp(Number(p.x)||0,0,innerWidth-size),y=clamp(Number(p.y)||0,0,innerHeight-size-24);t.style.setProperty("--ivp-x",x+"px");t.style.setProperty("--ivp-y",y+"px");t.style.setProperty("--ivp-size",size+"px");t.classList.add("ivp-positioned");}
 function apply(){
- const r=root();if(!r)return;
+ const r=root();if(!r){if(toolbar)toolbar.hidden=true;return;}
  if(!enabled){r.classList.remove("ivp-active","ivp-editing");tiles().forEach(clear);if(toolbar)toolbar.hidden=true;return;}
  if(toolbar)toolbar.hidden=false;
- const ts=tiles();
+ const ts=tiles();if(!ts.length){r.classList.remove("ivp-active","ivp-editing");return;}
  // Capture original viewport bounds before removing the original bar's transform.
  const missing=ts.filter(t=>!layout[t.dataset.userId]);
  const captures=missing.map(t=>({t,rect:t.getBoundingClientRect(),size: t.querySelector(".max-headroom-portrait-tile__image-wrapper")?.getBoundingClientRect().width}));
- r.classList.add("ivp-active");r.classList.toggle("ivp-editing",editing);
+ if(!captures.length&&!ts.some(t=>layout[t.dataset.userId]))return;r.classList.add("ivp-active");r.classList.toggle("ivp-editing",editing);const lock=r.querySelector('[data-role="edit-toggle"]');if(lock){lock.title=editing?"Lock individual portraits":"Unlock individual portraits";lock.setAttribute("aria-label",lock.title);const icon=lock.querySelector("i");icon?.classList.toggle("fa-lock",!editing);icon?.classList.toggle("fa-lock-open",editing);}
  for(const {t,rect,size} of captures){
   if(rect.width<1)continue;
   layout[t.dataset.userId]={x:rect.left,y:rect.top,size:size||rect.width};
@@ -42,6 +42,7 @@ Hooks.once("ready",()=>{
  makeToolbar();
  observer=new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches?.(ROOT+","+TILE)||n.querySelector?.(ROOT+","+TILE)))))schedule();});
  observer.observe(document.body,{childList:true,subtree:true});
+ document.addEventListener("click",e=>{if(!enabled)return;const lock=e.target.closest?.('[data-role="edit-toggle"]');if(!lock?.closest(ROOT))return;e.preventDefault();e.stopImmediatePropagation();toggle();},true);
  document.addEventListener("pointerdown",start,true);document.addEventListener("pointermove",move,true);document.addEventListener("pointerup",end,true);document.addEventListener("pointercancel",end,true);
  window.addEventListener("resize",schedule);window.addEventListener("blur",()=>{if(drag){drag=null;void save();schedule();}});
  document.addEventListener("keydown",e=>{if(e.altKey&&e.shiftKey&&e.code==="KeyP"){e.preventDefault();toggle();}if(e.code==="Escape"&&editing&&!drag)toggle();});
