@@ -1,0 +1,27 @@
+{
+  "id": "voice-reactive-portraits-move-anyone",
+  "title": "Voice Reactive Portraits — Move Anyone",
+  "description": "Independently position and resize existing reactive portraits.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "esmodules": [
+    "main.mjs"
+  ],
+  "styles": [
+    "style.css"
+  ],
+  "relationships": {
+    "requires": [
+      {
+        "id": "voice-reactive-portraits-bar",
+        "type": "module"
+      }
+    ]
+  },
+  "url": "https://github.com/halcyonstar85/voice-reactive-portraits-move-anyone",
+  "manifest": "https://raw.githubusercontent.com/halcyonstar85/voice-reactive-portraits-move-anyone/main/module.json",
+  "download": "https://github.com/halcyonstar85/voice-reactive-portraits-move-anyone/archive/refs/heads/main.zip"
+}
