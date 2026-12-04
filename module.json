@@ -2,7 +2,7 @@
   "id": "voice-reactive-portraits-move-anyone",
   "title": "Voice Reactive Portraits — Move Anyone",
   "description": "Independently position and resize existing reactive portraits.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
