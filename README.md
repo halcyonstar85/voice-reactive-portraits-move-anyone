@@ -1,0 +1,3 @@
+# Voice Reactive Portraits — Move Anyone
+
+Experimental companion for Foundry V14 and Voice Reactive Portraits Bar. Install using the raw module.json manifest. Enable both modules. Click Move portraits at the bottom right, drag portraits independently or resize using their lower-right handle, then Lock portraits. Alt+Shift+P toggles editing. Reset restores initial bar positions; disabling independent positioning in settings restores native bar behavior. Layout is client-local. Existing reactive images and voice relay are untouched. Tested against upstream source structure, not a running Foundry instance.
